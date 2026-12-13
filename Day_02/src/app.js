@@ -23,10 +23,34 @@ app.get("/notes",(req,res) => {
     })
 })
 
-app.delete("/notes",(req,res) => {
-    res.status()
+app.delete("/notes/:index",(req,res) => {
+
+    const index = req.params.index
+
+    delete notes [index]
+
+    res.status(200).json({
+        message: "Message deleted successfully"
+    })
+
+app.patch('/notes/:index',(req,res) => {
+
+    const index = req.params.index
+    const description = req.body.description
+
+    notes[index].description = description
+
+    res.status(200).json({
+        message :'Description updated successfully'
+    })
+
+
+
+
 })
 
+
+})
 
 
 
